@@ -4,6 +4,7 @@ NEWS robotstxt
 0.7.15.9000
 --------------------------------------------------------------------------
 
+- The `check_method` parameter of `paths_allowed()` is now formally deprecated via `lifecycle::deprecate_warn()` whenever it is explicitly used; it is ignored and the 'spiderbar' method is always used (#88, @davidpmaok)
 - `null_to_default` typo fixed
 - Updates to function documentation
 
@@ -270,7 +271,6 @@ version 0.1.2 // 2016-02-08 ...
 --------------------------------------------------------------------------
 
 - first feature complete version on CRAN
-
 
 
 
