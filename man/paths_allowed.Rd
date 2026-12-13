@@ -40,7 +40,9 @@ fail. To be on the safe side, provide appropriate domains manually.}
 \item{user_agent}{HTTP user-agent string to be used to retrieve robots.txt
 file from domain}
 
-\item{check_method}{at the moment only kept for backward compatibility reasons - do not use parameter anymore --> will let the function simply use the default}
+\item{check_method}{\strong{Deprecated}: only kept for backward
+compatibility reasons - do not use this parameter anymore. It is ignored
+and the function always uses the default method.}
 
 \item{warn}{suppress warnings}
 
