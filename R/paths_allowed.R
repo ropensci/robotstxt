@@ -7,7 +7,9 @@
 #'   fail. To be on the safe side, provide appropriate domains manually.
 #' @param bot name of the bot, defaults to "*"
 #' @param paths paths for which to check bot's permission, defaults to "/". Please note that path to a folder should end with a trailing slash ("/").
-#' @param check_method at the moment only kept for backward compatibility reasons - do not use parameter anymore --> will let the function simply use the default
+#' @param check_method \strong{Deprecated}: only kept for backward
+#'   compatibility reasons - do not use this parameter anymore. It is ignored
+#'   and the function always uses the default method.
 #' @param robotstxt_list either NULL -- the default -- or a list of character
 #'                       vectors with one vector per path to check
 #'
@@ -17,6 +19,7 @@
 #' @inheritParams get_robotstxts
 #'
 #'
+#' @importFrom lifecycle deprecate_warn
 #' @export
 paths_allowed <-
   function(
@@ -77,14 +80,14 @@ paths_allowed <-
     }
 
     # check paths
-    if ( check_method[1] == "robotstxt"){
-      warning(
-        "
-        This check method is deprecated,
-        please stop using it -
-        use 'spiderbar' instead
-        or do not specify check_method parameter at all.
-        "
+    if ( !missing(check_method) ){
+      deprecate_warn(
+        when    = "0.7.16",
+        what    = "paths_allowed(check_method)",
+        details = paste0(
+          "The `check_method` parameter is ignored; ",
+          "the 'spiderbar' method is always used."
+        )
       )
     }
     res <-
@@ -98,7 +101,6 @@ paths_allowed <-
     # return
     return(res)
   }
-
 
 
 
